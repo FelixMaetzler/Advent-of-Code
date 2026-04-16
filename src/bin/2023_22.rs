@@ -165,7 +165,7 @@ fn how_many_fall(
         let diff = n.difference(curr_disintegrated);
         if diff.count() == 0 {
             let ret = how_many_fall(supports, is_supported_by, *i, curr_disintegrated);
-            curr_disintegrated.extend(ret.into_iter());
+            curr_disintegrated.extend(ret);
             curr_disintegrated.insert(*i);
         }
     }

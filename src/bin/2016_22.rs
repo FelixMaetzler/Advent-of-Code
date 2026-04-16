@@ -159,7 +159,7 @@ fn parse(input: &str) -> Vec<Vec<Node>> {
     let mut map: Vec<Vec<Node>> = vec![];
     for x in 0..=max_x {
         let mut col: Vec<_> = vec.iter().filter(|&&n| n.pos.0 == x).copied().collect();
-        col.sort_by(|n1, n2| n1.pos.1.cmp(&n2.pos.1));
+        col.sort_by_key(|n1| n1.pos.1);
         map.push(col);
     }
     map

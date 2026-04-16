@@ -40,10 +40,7 @@ impl FromStr for Room {
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         let (a, b) = s.split_once('[').unwrap();
         let checksum = b[0..b.len() - 1].to_string();
-        let mut encrypted_name = a
-            .split('-')
-            .map(std::string::ToString::to_string)
-            .collect::<Vec<_>>();
+        let mut encrypted_name = a.split('-').map(str::to_owned).collect::<Vec<_>>();
         let id = encrypted_name.pop().unwrap().parse().unwrap();
         Ok(Self {
             encrypted_name,
