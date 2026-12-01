@@ -150,21 +150,17 @@ impl State {
     }
 }
 fn max_geodes(state: State) -> u16 {
-    let mut queue = Vec::with_capacity(1_000_000);
-    queue.push(state);
+    let mut stack = Vec::with_capacity(256);
+    stack.push(state);
     let mut max = 0;
-    while let Some(v) = queue.pop() {
-        if (state.ressources[3]
-            + state.robots[3] * state.time_remaining
-            + (state.time_remaining * (state.time_remaining + 1)) / 2)
-            <= max
-        {
+    while let Some(v) = stack.pop() {
+        let t = v.time_remaining;
+        let upper = v.ressources[3] + v.robots[3] * t + t * t.saturating_sub(1) / 2;
+        if upper <= max {
             continue;
         }
         max = max.max(v.calc_geodes_at_the_end());
-        for next in v.next_states().into_iter().flatten() {
-            queue.push(next);
-        }
+        stack.extend(v.next_states().into_iter().rev().flatten());
     }
     max
 }
@@ -235,13 +231,11 @@ mod tests {
         let result = part_one(&all_aoc::cli::read_inputs_file(DAY));
         assert_eq!(result, Some(790));
     }
-    #[cfg(feature = "expensive")]
     #[test]
     fn test_part_two() {
         let result = part_two(&all_aoc::cli::read_examples_file(DAY));
         assert_eq!(result, Some(56 * 62));
     }
-    #[cfg(feature = "expensive")]
     #[test]
     fn test_part_two_actual() {
         let result = part_two(&all_aoc::cli::read_inputs_file(DAY));
