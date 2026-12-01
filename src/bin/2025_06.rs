@@ -79,7 +79,7 @@ fn parse(input: &str) -> Vec<(Op, Vec<u64>)> {
         })
         .collect()
 }
-pub fn transpose<T: Clone>(matrix: Vec<Vec<T>>) -> Vec<Vec<T>> {
+pub fn transpose<T>(matrix: Vec<Vec<T>>) -> Vec<Vec<T>> where T: Clone {
     if matrix.is_empty() {
         return vec![];
     }

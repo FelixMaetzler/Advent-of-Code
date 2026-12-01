@@ -106,7 +106,7 @@ fn execute2(map: &mut HashMap<String, Module>, target: &str) -> bool {
             if let Some(m) = map.get_mut(&n.clone())
                 && m.update(&curr, output).is_some()
             {
-                queue.push_back(n.clone());
+                queue.push_back(n);
             }
         }
         if map.get(target).unwrap().curr_output {

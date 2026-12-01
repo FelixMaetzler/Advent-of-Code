@@ -49,7 +49,7 @@ pub fn part_two(input: &str) -> Option<String> {
     Some(chars.iter().collect())
 }
 fn find_cycle(chars: &[char], vec: &[Instruction]) -> Option<usize> {
-    let mut chars = <&[char]>::clone(&chars).to_owned();
+    let mut chars = chars.to_owned();
     for i in 0..usize::MAX {
         for ins in vec {
             execute(&mut chars, ins);

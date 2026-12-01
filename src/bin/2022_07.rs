@@ -63,14 +63,14 @@ enum FsEntry {
 impl FsEntry {
     fn insert(&mut self, path: &[String], file: (String, u32)) {
         match self {
-            Self::Dir { entries, .. } => {
+            Self::Dir { entries, name: _ } => {
                 if path.is_empty() {
                     entries.push(Self::File { size: file.1 });
                 } else {
                     let dir_name = &path[0];
                     let mut dir = entries
                         .iter_mut()
-                        .find(|e| matches!(e, Self::Dir { name, .. } if name == dir_name));
+                        .find(|e| matches!(e, Self::Dir { name, entries: _ } if name == dir_name));
 
                     if dir.is_none() {
                         entries.push(Self::Dir {
@@ -84,7 +84,7 @@ impl FsEntry {
                     }
                 }
             }
-            Self::File { .. } => unreachable!("cannot insert into a file"),
+            Self::File { size: _ } => unreachable!("cannot insert into a file"),
         }
     }
 }
@@ -115,8 +115,8 @@ pub fn part_one(input: &str) -> Option<u32> {
     while let Some(e) = queue.pop() {
         let c = calc_dir_size(&e);
         match e {
-            FsEntry::File { .. } => {}
-            FsEntry::Dir { mut entries, .. } => {
+            FsEntry::File { size: _ } => {}
+            FsEntry::Dir { mut entries, name: _ } => {
                 if c < 100_000 {
                     sum += c;
                 }
@@ -128,8 +128,8 @@ pub fn part_one(input: &str) -> Option<u32> {
 }
 fn calc_dir_size(entry: &FsEntry) -> u32 {
     match entry {
-        FsEntry::File { size, .. } => *size,
-        FsEntry::Dir { entries, .. } => entries.iter().map(calc_dir_size).sum(),
+        FsEntry::File { size,  } => *size,
+        FsEntry::Dir { entries, name: _ } => entries.iter().map(calc_dir_size).sum(),
     }
 }
 pub fn part_two(input: &str) -> Option<u32> {
@@ -141,8 +141,8 @@ pub fn part_two(input: &str) -> Option<u32> {
     while let Some(e) = queue.pop() {
         let c = calc_dir_size(&e);
         match e {
-            FsEntry::File { .. } => {}
-            FsEntry::Dir { mut entries, .. } => {
+            FsEntry::File { size: _ } => {}
+            FsEntry::Dir { mut entries, name: _ } => {
                 if c >= to_free {
                     vec.push(c);
                 }

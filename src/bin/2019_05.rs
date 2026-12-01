@@ -20,7 +20,7 @@ pub fn part_two(input: &str) -> Option<IntInteger> {
     m.execute();
     let mut o = m.get_outputs();
     let code = o.pop().unwrap();
-    debug_assert!(o.is_empty());
+    debug_assert_eq!(o, [] as [isize; 0]);
     Some(code)
 }
 fn parse(input: &str) -> Vec<IntInteger> {

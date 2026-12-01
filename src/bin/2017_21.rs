@@ -43,7 +43,7 @@ fn parse_rules(input: &str) -> HashMap<Vec<u8>, Grid> {
 
         let variants = vec![key_grid.clone(), flip(&key_grid)];
         for g in variants {
-            let mut r = g.clone();
+            let mut r = g;
             for _ in 0..4 {
                 mappings.insert(grid_to_key(&r), val_grid.clone());
                 r = rotate(&r);

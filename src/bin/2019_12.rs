@@ -81,7 +81,7 @@ fn solve_part_2(mut vec: [Moon; 4]) -> u64 {
 }
 
 fn step(vec: &mut [Moon]) {
-    fn update(m1: usize, m2: usize, vec: &mut [Moon]) {
+    const fn update(m1: usize, m2: usize, vec: &mut [Moon]) {
         vec[m1].vel.x += (vec[m2].pos.x - vec[m1].pos.x).signum();
         vec[m2].vel.x += (vec[m1].pos.x - vec[m2].pos.x).signum();
 

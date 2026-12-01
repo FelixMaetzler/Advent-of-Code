@@ -54,10 +54,9 @@ fn check_ticket(rules: &Rules, ticket: &Ticket) -> Option<u64> {
 fn check_number(rules: &Rules, x: u64) -> Option<u64> {
     let mut ret = 0;
     for rule in rules {
-        if let Some(e) = rule.check(x) {
+        {
+            let e = rule.check(x)?;
             ret = e;
-        } else {
-            return None;
         }
     }
     Some(ret)
@@ -72,7 +71,7 @@ pub fn part_one(input: &str) -> Option<u64> {
             .sum(),
     )
 }
-fn transpose<T: Clone>(matrix: &[Vec<T>]) -> Vec<Vec<T>> {
+fn transpose<T>(matrix: &[Vec<T>]) -> Vec<Vec<T>> where T: Clone {
     if matrix.is_empty() || matrix[0].is_empty() {
         return vec![];
     }

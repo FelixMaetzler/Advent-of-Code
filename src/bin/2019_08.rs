@@ -38,7 +38,6 @@ pub fn part_two(input: &str) -> Option<String> {
 fn part_one_runner(input: &str, ratio: (usize, usize)) -> Option<usize> {
     let vec = parse(input);
     let chunks = vec
-        .as_slice()
         .chunks(ratio.0 * ratio.1)
         .map(|c| (c, c.iter().filter(|n| **n == 0).count()))
         .min_by_key(|s| s.1)
@@ -50,7 +49,7 @@ fn part_two_runner(input: &str, ratio: (usize, usize)) -> Option<String> {
     let vec = parse(input);
     let vec: Vec<_> = vec.iter().map(|n| Color::from(*n)).collect();
     let mut ret = vec![Vec::with_capacity(vec.len() / (ratio.0 * ratio.1)); ratio.0 * ratio.1];
-    vec.as_slice()
+    vec
         .chunks(ratio.0 * ratio.1)
         .for_each(|c| c.iter().enumerate().for_each(|(i, n)| ret[i].push(*n)));
     let erg: Vec<_> = ret.iter().map(|v| resolve(v)).collect();

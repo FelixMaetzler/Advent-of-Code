@@ -158,7 +158,7 @@ impl GameState {
             }
 
             if spell.cost <= self.mana {
-                result.push(spell.clone());
+                result.push(spell);
             }
         }
 

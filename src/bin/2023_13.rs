@@ -115,7 +115,7 @@ pub fn part_two(input: &str) -> Option<usize> {
         }
         let old = check_vertical_symmetry(&grid);
         let old = *old.first().unwrap_or(&0);
-        let mut clone = grid.clone();
+        let mut clone = grid;
         for i in 0..clone.len() {
             clone[i] = !clone[i];
             let erg = check_vertical_symmetry(&clone);

@@ -162,7 +162,7 @@ pub const fn part_two(_: &str) -> Option<u32> {
     None
 }
 
-fn executer(vec: &[Instruction], start: State, length: usize) -> Option<usize> {
+const fn executer(vec: &[Instruction], start: State, length: usize) -> Option<usize> {
     //let vec = parse(input);
     let mut instruction_pointer = 0;
     let mut state = start;

@@ -25,11 +25,11 @@ pub fn download(day: Day) -> Result<Output, AOCError> {
     println!("---");
     println!(
         "🎄 Successfully wrote input to \"{}\".",
-        &input_path.to_str().unwrap()
+        input_path.to_str().unwrap()
     );
     println!(
         "🎄 Successfully wrote puzzle to \"{}\".",
-        &puzzle_path.to_str().unwrap()
+        puzzle_path.to_str().unwrap()
     );
     Ok(output)
 }

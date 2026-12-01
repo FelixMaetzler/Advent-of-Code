@@ -133,7 +133,7 @@ fn parse(input: &str) -> ((u64, u64, u64), Vec<Instruction>) {
         .map(|s| s.parse::<u64>().unwrap())
         .collect::<Vec<_>>();
     let ins = program
-        .chunks_exact(2)
+        .as_chunks::<2>().0.iter()
         .map(|v| match v[0] {
             0 => Instruction::Adv(v[1]),
             1 => Instruction::Bxl(v[1]),

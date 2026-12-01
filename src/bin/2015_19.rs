@@ -25,7 +25,7 @@ pub fn part_two(input: &str) -> Option<u32> {
         let mut r = 0;
         let (molecule, rules) = parse(input);
         let mut rules = rules;
-        let mut mol = molecule.clone();
+        let mut mol = molecule;
         while r < rules.len() {
             let (head, rep) = &rules[r];
             if let Some(i) = mol.find(rep) {

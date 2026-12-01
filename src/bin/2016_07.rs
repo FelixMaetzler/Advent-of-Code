@@ -64,11 +64,7 @@ fn support_ssl(input: &str) -> bool {
         .map(|s| s.chars().collect::<Vec<_>>())
         .any(|v| {
             v.windows(3).any(|w| {
-                if w[0] == w[2] && w[0] != w[1] {
-                    in_seq.contains(&(w[1], w[0]))
-                } else {
-                    false
-                }
+                w[0] == w[2] && w[0] != w[1] && in_seq.contains(&(w[1], w[0]))
             })
         })
 }

@@ -60,10 +60,7 @@ impl<'a> Password<'a> {
             "amb" | "blu" | "brn" | "gry" | "grn" | "hzl" | "oth" => {}
             _ => return false,
         }
-        if !(self.pid.chars().count() == 9 && self.pid.parse::<u64>().is_ok()) {
-            return false;
-        }
-        true
+        self.pid.chars().count() == 9 && self.pid.parse::<u64>().is_ok()
     }
 }
 pub fn part_one(input: &str) -> Option<usize> {

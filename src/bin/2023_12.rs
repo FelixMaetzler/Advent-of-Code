@@ -63,7 +63,7 @@ impl Group {
         let vec = vec![self.springs.clone(); 5]
             .into_iter()
             .collect::<Vec<_>>();
-        self.springs = vec.as_slice().join(&Status::Unknown);
+        self.springs = vec.join(&Status::Unknown);
         self
     }
 }

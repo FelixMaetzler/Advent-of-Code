@@ -287,7 +287,7 @@ fn go_to(
     }
 
     let path = graph.all_paths(start, end);
-    assert!(!path.is_empty());
+    assert_ne!(path, [] as [std::vec::Vec<usize>; 0]);
     for dir in path[0]
         .windows(2)
         .map(|w| graph.weight(w[0], w[1]).unwrap())

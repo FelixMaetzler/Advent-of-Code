@@ -21,7 +21,7 @@ fn solve(input: &str, length: usize) -> Option<String> {
 fn checksum(input: &str) -> String {
     input
         .as_bytes()
-        .chunks_exact(2)
+        .as_chunks::<2>().0.iter()
         .map(|w| if w[0] == w[1] { '1' } else { '0' })
         .collect()
 }

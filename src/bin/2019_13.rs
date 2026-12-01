@@ -35,7 +35,6 @@ pub fn part_one(input: &str) -> Option<usize> {
     Some(
         computer
             .get_outputs()
-            .as_slice()
             .chunks(3)
             .map(|s| s[2])
             .filter(|i| *i == 2)
@@ -47,7 +46,6 @@ pub fn part_two(input: &str) -> Option<isize> {
     computer.execute();
     let map = computer
         .get_outputs()
-        .as_slice()
         .chunks(3)
         .map(|s| ((s[0], s[1]), Tile::try_from(s[2]).unwrap()))
         .collect::<HashMap<_, _>>();

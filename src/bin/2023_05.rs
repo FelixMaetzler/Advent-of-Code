@@ -81,8 +81,7 @@ fn parse_part_2(input: &str) -> (Vec<Range<u64>>, Vec<HashMap<Range<u64>, u64>>)
         .map(|s| s.parse().unwrap())
         .collect();
     let seeds = seeds
-        .as_slice()
-        .chunks_exact(2)
+        .as_chunks::<2>().0.iter()
         .map(|s| s[0]..(s[0] + s[1]))
         .collect();
     let maps = remainder

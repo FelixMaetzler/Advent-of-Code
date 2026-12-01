@@ -91,7 +91,7 @@ impl<'a> OptimizedHashMap<Data<'a>, Node<'a>> {
     }
 }
 impl<'a> FromIterator<(Data<'a>, Node<'a>)> for OptimizedHashMap<Data<'a>, Node<'a>> {
-    fn from_iter<T: IntoIterator<Item = (Data<'a>, Node<'a>)>>(iter: T) -> Self {
+    fn from_iter<T>(iter: T) -> Self where T: IntoIterator<Item = (Data<'a>, Node<'a>)> {
         let mut values = vec![None; 26 * 26 * 26];
         let mut keys = vec![None; 26 * 26 * 26];
         for (k, v) in iter {
@@ -102,7 +102,7 @@ impl<'a> FromIterator<(Data<'a>, Node<'a>)> for OptimizedHashMap<Data<'a>, Node<
         Self { values, keys }
     }
 }
-fn hash(x: &str) -> usize {
+const fn hash(x: &str) -> usize {
     let x = x.as_bytes();
     ((x[0] - b'A') as usize) + 26 * ((x[1] - b'A') as usize) + 26 * 26 * ((x[2] - b'A') as usize)
 }

@@ -43,7 +43,7 @@ where
             return Err(format!(
                 "Invalid input format. Got {} but expected 4. Parts: {:?}",
                 parts.len(),
-                &parts
+                parts
             ));
         }
         let day = Day::from_str(parts[0]).map_err(|_| "Invalid day value".to_owned())?;
@@ -122,12 +122,12 @@ impl<T> PartDayResult<T> {
         Duration::from_nanos(erg.sqrt() as u64)
     }
 }
-pub fn run_part<I: Clone, T: FromStr + Display, F: Fn(I) -> Option<T>>(
+pub fn run_part<I, T, F>(
     func: F,
     input: I,
     day: Day,
     part: u8,
-) {
+) where I: Clone, T: FromStr + Display, F: Fn(I) -> Option<T> {
     let (result, durations) = run_timed(func, input);
     let res = PartDayResult {
         day,
@@ -146,7 +146,7 @@ pub fn run_part<I: Clone, T: FromStr + Display, F: Fn(I) -> Option<T>>(
     }
 }
 
-fn run_timed<I: Clone, T>(func: impl Fn(I) -> T, input: I) -> (T, Vec<Duration>) {
+fn run_timed<I, T>(func: impl Fn(I) -> T, input: I) -> (T, Vec<Duration>) where I: Clone {
     let timer = Instant::now();
     let result = func(input.clone());
     let base_time = timer.elapsed();
@@ -159,7 +159,7 @@ fn run_timed<I: Clone, T>(func: impl Fn(I) -> T, input: I) -> (T, Vec<Duration>)
 
     (result, run)
 }
-fn bench<I: Clone, T>(func: impl Fn(I) -> T, input: I, base_time: &Duration) -> Vec<Duration> {
+fn bench<I, T>(func: impl Fn(I) -> T, input: I, base_time: &Duration) -> Vec<Duration> where I: Clone {
     let bench_iterations =
         (Duration::from_secs(1).as_nanos() / cmp::max(base_time.as_nanos(), 10)).clamp(10, 10000);
 
@@ -179,7 +179,7 @@ fn bench<I: Clone, T>(func: impl Fn(I) -> T, input: I, base_time: &Duration) -> 
 /// Parse the arguments passed to `solve` and try to submit one part of the solution if:
 ///  1. we are in `--release` mode.
 ///  2. aoc-cli is installed.
-fn submit_result<T: Display>(result: T, day: Day, part: u8) {
+fn submit_result<T>(result: T, day: Day, part: u8) where T: Display {
     let args: Vec<String> = std::env::args().collect();
 
     if !args.contains(&"--submit".into()) {

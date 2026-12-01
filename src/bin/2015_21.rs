@@ -62,7 +62,7 @@ impl AddAssign for Stats {
     }
 }
 impl iter::Sum for Stats {
-    fn sum<I: Iterator<Item = Self>>(iter: I) -> Self {
+    fn sum<I>(iter: I) -> Self where I: Iterator<Item = Self> {
         iter.fold(Self::default(), |acc, s| acc + s)
     }
 }
