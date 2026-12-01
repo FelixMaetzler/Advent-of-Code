@@ -44,10 +44,15 @@ fn build_graph(input: &str) -> (HashMap<&str, usize>, Special<u8>) {
     }
     (map, graph)
 }
-fn count_paths_between(graph: &impl Graph, start: usize, end: usize) -> u64 {
+fn count_paths_between(graph: &impl Graph<Node = usize>, start: usize, end: usize) -> u64 {
     count(graph, start, end, &mut HashMap::new())
 }
-fn count(graph: &impl Graph, current: usize, end: usize, cache: &mut HashMap<usize, u64>) -> u64 {
+fn count(
+    graph: &impl Graph<Node = usize>,
+    current: usize,
+    end: usize,
+    cache: &mut HashMap<usize, u64>,
+) -> u64 {
     if current == end {
         return 1;
     }
