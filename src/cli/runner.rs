@@ -217,12 +217,27 @@ fn submit(day: Day, part: u8, answer: &str) {
     args.push(part.to_string());
     args.push(answer.to_owned());
 
-    Command::new("aoc")
+    // Capture aoc's stdout instead of inheriting it: in `--machine-readable` mode
+    // our stdout is parsed by the parent process, and aoc's text would corrupt it.
+    let output = Command::new("aoc")
         .args(args)
-        .stdout(Stdio::inherit())
+        .stdout(Stdio::piped())
         .stderr(Stdio::inherit())
         .output()
         .unwrap();
+    let response = String::from_utf8_lossy(&output.stdout);
+    report_submit_response(response.trim());
+}
+fn report_submit_response(response: &str) {
+    if response.contains("That's the right answer!") {
+        eprintln!("That's the right answer!");
+    } else if response.contains("That's not the right answer") {
+        eprintln!("That's not the right answer.");
+    } else {
+        // e.g. "You don't seem to be solving the right level." or
+        // "You gave an answer too recently" — show aoc's full message.
+        eprintln!("{response}");
+    }
 }
 fn check() -> bool {
     Command::new("aoc").arg("-V").output().is_ok()
