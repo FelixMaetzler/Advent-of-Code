@@ -1,6 +1,6 @@
 use std::collections::HashMap;
 
-use all_aoc::helper::graph::{Graph as _, WithWeights as _, Special};
+use all_aoc::helper::graph::{Graph as _, Special, WithWeights as _};
 
 all_aoc::solution!(6, 2019);
 
