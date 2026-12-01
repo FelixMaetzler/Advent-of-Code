@@ -307,7 +307,31 @@ pub trait Graph {
         dfs(self, start, end, &mut path, &mut result);
         result
     }
+    fn count_paths(&self, start: Self::Node, end: Self::Node) -> u64
+    where
+        Self: Sized,
+    {
+        fn go<G>(graph: &G, current: G::Node, end: G::Node, memo: &mut HashMap<G::Node, u64>) -> u64
+        where
+            G: Graph,
+        {
+            if current == end {
+                return 1;
+            }
+            if let Some(&c) = memo.get(&current) {
+                return c;
+            }
+            let c = graph
+                .outgoing(current)
+                .map(|n| go(graph, n, end, memo))
+                .sum();
+            memo.insert(current, c);
+            c
+        }
 
+        debug_assert!(self.is_dag(), "has to be a DAG");
+        go(self, start, end, &mut HashMap::new())
+    }
     fn to_dot<F, G>(
         &self,
         undirected: bool,
