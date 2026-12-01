@@ -1,4 +1,6 @@
-use std::collections::HashMap;
+use core::cmp::Reverse;
+
+use all_aoc::helper::misc::count_occurrences;
 
 all_aoc::solution!(1, 2026);
 
@@ -11,13 +13,14 @@ pub fn part_one(input: &str) -> Option<u32> {
     Some(solve(input, Frequency::Most))
 }
 fn solve(input: &str, f: Frequency) -> u32 {
-    let mut map = HashMap::new();
-    for x in parse(input) {
-        map.entry(x).and_modify(|v| *v += 1).or_insert(1);
-    }
+    let map = count_occurrences(parse(input));
     let mut vec = map.into_iter().collect::<Vec<_>>();
-    vec.sort_by_key(|(_, v)| if matches!(f, Frequency::Least) { 1 } else { -1 } * v);
-    vec[0..3].iter().map(|(k, _)| k).product()
+
+    match f {
+        Frequency::Least => vec.sort_unstable_by_key(|e| e.1),
+        Frequency::Most => vec.sort_unstable_by_key(|e| Reverse(e.1)),
+    }
+    vec.iter().take(3).map(|(k, _)| k).product()
 }
 pub fn part_two(input: &str) -> Option<u32> {
     Some(solve(input, Frequency::Least))
