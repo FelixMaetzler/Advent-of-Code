@@ -33,7 +33,7 @@ pub fn part_two(input: &str) -> Option<u32> {
 fn bitmask_from_hashset(set: &HashSet<usize>) -> usize {
     let mut ret = 0;
     for x in set {
-        ret.set_bit(*x, true);
+        ret.set_bit_at(*x, true);
     }
     ret
 }

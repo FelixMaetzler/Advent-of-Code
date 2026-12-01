@@ -20,10 +20,8 @@ impl<const W: usize, const H: usize> Default for Grid<W, H> {
 }
 impl<const W: usize, const H: usize> Grid<W, H> {
     fn rect(&mut self, x: usize, y: usize) {
-        for i in 0..x {
-            for j in 0..y {
-                self.array[j][i] = true;
-            }
+        for row in &mut self.array[..y] {
+            row[..x].fill(true);
         }
     }
     fn rot_col(&mut self, col_index: usize, len: usize) {
@@ -58,9 +56,9 @@ impl<const W: usize, const H: usize> Grid<W, H> {
         let mut s = String::with_capacity(W * H);
         let mut ret = String::with_capacity(count);
         for char_index in 0..count {
-            for j in 0..H {
-                for i in char_index * 5..5 * (char_index + 1) {
-                    s.push(if self.array[j][i] { '#' } else { ' ' });
+            for row in &self.array {
+                for &cell in &row[char_index * 5..5 * (char_index + 1)] {
+                    s.push(if cell { '#' } else { ' ' });
                 }
                 s.push('\n');
             }

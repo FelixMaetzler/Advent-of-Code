@@ -47,11 +47,11 @@ impl Machine {
             let mut pattern = vec![0; vars];
             let mut cost = 0;
 
-            for b in 0..n {
+            for (b, button) in self.buttons.iter().enumerate().take(n) {
                 if (mask >> b) & 1 == 1 {
                     cost += 1;
                     for (i, item) in pattern.iter_mut().enumerate().take(vars) {
-                        *item += u16::from(self.buttons[b].get_bit(i));
+                        *item += u16::from(button.bit_at(i));
                     }
                 }
             }
@@ -130,7 +130,7 @@ impl FromStr for Machine {
                 let mut x: u16 = 0;
                 l.split(',')
                     .map(|n| n.parse().unwrap())
-                    .for_each(|n| x.set_bit(n, true));
+                    .for_each(|n| x.set_bit_at(n, true));
                 x
             })
             .collect();

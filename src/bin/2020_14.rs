@@ -53,7 +53,7 @@ pub fn part_one(input: &str) -> Option<u64> {
             Instruction::Write { index, val } => {
                 let mut val = val;
                 for (i, b) in mask.as_ref().unwrap() {
-                    val.set_bit(*i, *b);
+                    val.set_bit_at(*i, *b);
                 }
                 mem.insert(index, val);
             }
@@ -89,7 +89,7 @@ fn use_mask(mem: usize, mask: &[(usize, bool)]) -> (usize, Vec<usize>) {
     for i in 0..36 {
         if let Some(x) = mask.get(&i) {
             if *x {
-                mem.set_bit(i, true);
+                mem.set_bit_at(i, true);
             }
         } else {
             v.push(i);
@@ -104,7 +104,7 @@ fn generate_all_combs(mem: usize, floating_index: &[usize]) -> Vec<usize> {
         .map(|s| {
             let mut mem = mem;
             for i in floating_index {
-                mem.set_bit(*i, s.contains(&i));
+                mem.set_bit_at(*i, s.contains(&i));
             }
             mem
         })

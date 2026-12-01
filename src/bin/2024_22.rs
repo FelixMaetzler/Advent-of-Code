@@ -57,7 +57,6 @@ fn parse(input: &str) -> Vec<u64> {
 mod tests {
     use super::*;
     #[test]
-
     fn test_part_one() {
         let result = part_one(&all_aoc::cli::read_examples_file(DAY));
         assert_eq!(result, Some(37_327_623));

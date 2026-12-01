@@ -45,7 +45,6 @@ impl Command {
                         eprintln!("Error while downloading {}.{}: {e}", day.day, day.year);
                     }
                 }
-                Ok(())
             }
             Self::Prepare { days } => {
                 for day in days.to_vec() {
@@ -54,7 +53,6 @@ impl Command {
                         return Err(e.to_string());
                     }
                 }
-                Ok(())
             }
             Self::Solve {
                 days,
@@ -77,10 +75,9 @@ impl Command {
                         year(days.to_vec(), *release, *time);
                     }
                 }
-
-                Ok(())
             }
         }
+        Ok(())
     }
 }
 fn main() {

@@ -12,10 +12,10 @@ fn calc_rucksack(input: &str) -> u32 {
         (u8::try_from(intersect).unwrap() - b'A' + 27).into()
     }
 }
-fn calc_elves(input: &[&str]) -> u32 {
-    let set_1 = input[0].chars().collect::<HashSet<_>>();
-    let set_2 = input[1].chars().collect::<HashSet<_>>();
-    let set_3 = input[2].chars().collect::<HashSet<_>>();
+fn calc_elves([a, b, c]: &[&str; 3]) -> u32 {
+    let set_1 = a.chars().collect::<HashSet<_>>();
+    let set_2 = b.chars().collect::<HashSet<_>>();
+    let set_3 = c.chars().collect::<HashSet<_>>();
     let set = set_1.intersection(&set_2).copied().collect();
     let intersect = *set_3.intersection(&set).next().unwrap();
 
@@ -33,7 +33,9 @@ pub fn part_two(input: &str) -> Option<u32> {
     Some(
         parse(input)
             .collect::<Vec<_>>()
-            .chunks_exact(3)
+            .as_chunks::<3>()
+            .0
+            .iter()
             .map(calc_elves)
             .sum(),
     )

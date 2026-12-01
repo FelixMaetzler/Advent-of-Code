@@ -145,9 +145,9 @@ fn recurse(
         return Some(sum);
     }
     let mut neigbors = tree[curr].clone();
-    neigbors.retain(|v| !visited.get_bit(v.0));
+    neigbors.retain(|v| !visited.bit_at(v.0));
     let mut visited = visited;
-    visited.set_bit(curr, true);
+    visited.set_bit_at(curr, true);
     neigbors
         .into_iter()
         .filter_map(|v| recurse(tree, v.0, end, sum + v.1, visited))

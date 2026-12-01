@@ -73,6 +73,10 @@ fn solve_part_2(input: &str, row_max: i64) -> Option<i64> {
         })
         .collect::<Vec<_>>();
     for n in 0..row_max {
+        #[expect(
+            clippy::single_range_in_vec_init,
+            reason = "a list of ranges that starts with one full range"
+        )]
         let mut covered_row = vec![0..=row_max];
         for sensor in &sensor_list {
             let distance = (sensor.y - n).abs();

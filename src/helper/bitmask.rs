@@ -16,7 +16,7 @@ where
         + Default
         + core::cmp::PartialEq,
 {
-    fn set_bit(&mut self, index: usize, val: bool) {
+    fn set_bit_at(&mut self, index: usize, val: bool) {
         let mask = Self::one() << (index.try_into().unwrap());
         if val {
             *self = *self | mask;
@@ -24,7 +24,7 @@ where
             *self = *self & !mask;
         }
     }
-    fn get_bit(&self, index: usize) -> bool {
+    fn bit_at(&self, index: usize) -> bool {
         let mask = Self::one() << (index.try_into().unwrap());
         (*self & mask) != Self::zero()
     }
