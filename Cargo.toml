@@ -4,6 +4,11 @@ version = "0.1.0"
 edition = "2024"
 default-run = "all_aoc"
 
+# Explicit: newer nightly Cargo defaults the dev profile to
+# `line-tables-only`, which hides variable values in the debugger.
+[profile.dev]
+debug = true
+
 [profile.release]
 debug = true
 
