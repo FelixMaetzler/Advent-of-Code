@@ -10,11 +10,7 @@ enum Tile {
     Ground,
     Tree,
 }
-impl Tile {
-    const fn is_tree(self) -> bool {
-        matches!(self, Self::Tree)
-    }
-}
+
 impl TryFrom<char> for Tile {
     type Error = char;
 
@@ -26,91 +22,53 @@ impl TryFrom<char> for Tile {
         }
     }
 }
+
 pub fn part_one(input: &str) -> Option<u32> {
-    let grid = parse(input);
-    Some(
-        (0..grid.len())
-            .map(|i| count_part_1(&grid, i.to_position(&grid)))
-            .sum(),
-    )
+    Some(count_squares(&parse(input), false))
 }
-fn count_part_1(grid: &DenseGrid<Tile>, top_left: Position<usize>) -> u32 {
-    if !grid[top_left.to_flat_index(grid)].is_tree() {
-        return 0;
-    }
-    let mut cnt = 0;
-    let mut bottom_right = top_left;
-    while let Some(x) = bottom_right.dir(all_aoc::helper::position::Direction8::SouthEast, grid) {
-        bottom_right = x.to_position(grid);
-        if !grid[bottom_right.to_flat_index(grid)].is_tree() {
-            continue;
-        }
-        let top_right = Position {
-            x: bottom_right.x,
-            y: top_left.y,
-        };
-        let bottom_left = Position {
-            x: top_left.x,
-            y: bottom_right.y,
-        };
-        if !grid[top_right.to_flat_index(grid)].is_tree() {
-            continue;
-        }
-        if !grid[bottom_left.to_flat_index(grid)].is_tree() {
-            continue;
-        }
-        cnt += 1;
-    }
-    cnt
-}
-fn count_part_2(grid: &DenseGrid<Tile>, top_left: Position<usize>) -> u32 {
-    if !grid[top_left.to_flat_index(grid)].is_tree() {
-        return 0;
-    }
-    let mut cnt = 0;
-    for x in top_left.x + 1..grid.width() {
-        for y in top_left.y..grid.height() {
-            let top_right = Position { x, y };
-            if !grid[top_right.to_flat_index(grid)].is_tree() {
-                continue;
-            }
-            let diff = top_right - top_left;
-            let Some(bottom_right) = top_right.x.checked_sub(diff.y).map(|x| Position {
-                x,
-                y: top_right.y + diff.x,
-            }) else {
-                continue;
-            };
-            let Some(bottom_left) = top_left.x.checked_sub(diff.y).map(|x| Position {
-                x,
-                y: top_left.y + diff.x,
-            }) else {
-                continue;
-            };
-            if bottom_right.y >= grid.height() {
-                continue;
-            }
-            if !grid[bottom_right.to_flat_index(grid)].is_tree() {
-                continue;
-            }
-            if !grid[bottom_left.to_flat_index(grid)].is_tree() {
-                continue;
-            }
-            cnt += 1;
-        }
-    }
-    cnt
-}
+
 pub fn part_two(input: &str) -> Option<u32> {
-    let grid = parse(input);
-    Some(
-        (0..grid.len())
-            .map(|i| count_part_2(&grid, i.to_position(&grid)))
-            .sum(),
-    )
+    Some(count_squares(&parse(input), true))
 }
+
 fn parse(input: &str) -> DenseGrid<Tile> {
     DenseGrid::from_string(input)
+}
+
+fn is_tree(grid: &DenseGrid<Tile>, x: isize, y: isize) -> bool {
+    let (Ok(x), Ok(y)) = (usize::try_from(x), usize::try_from(y)) else {
+        return false;
+    };
+    x < grid.width()
+        && y < grid.height()
+        && matches!(grid[Position { x, y }.to_flat_index(grid)], Tile::Tree)
+}
+
+fn count_squares(grid: &DenseGrid<Tile>, rotated: bool) -> u32 {
+    let (w, h) = (grid.width().cast_signed(), grid.height().cast_signed());
+    let mut count = 0;
+
+    for y in 0..h {
+        for x in 0..w {
+            if !is_tree(grid, x, y) {
+                continue;
+            }
+            let max_dy = if rotated { h - 1 - y } else { 0 };
+            for dx in 1..w - x {
+                for dy in 0..=max_dy {
+                    let corners = [
+                        (x + dx, y + dy),           // top right
+                        (x + dx - dy, y + dy + dx), // bottom right
+                        (x - dy, y + dx),           // bottom left
+                    ];
+                    if corners.iter().all(|&(cx, cy)| is_tree(grid, cx, cy)) {
+                        count += 1;
+                    }
+                }
+            }
+        }
+    }
+    count
 }
 #[cfg(test)]
 mod tests {
